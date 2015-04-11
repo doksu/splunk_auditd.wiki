@@ -1,5 +1,5 @@
 #About
-_The Audit Experiment_ is a honeypot designed to produce interesting audit events for the further development of the Linux Auditd app for Splunk.
+_The Audit Experiment_ is a honeypot designed to produce interesting audit events for the further development of the Linux Auditd app for Splunk (https://splunkbase.splunk.com/app/2642/).
 
 #Why?
 By their very nature, audit logs generally can't be shared or used for development activities. Without a project such as this we wouldn't have sufficient and varied enough data to develop this app to its full potential. We are simply collecting the noise of bad actor activity on the Internet.
