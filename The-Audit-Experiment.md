@@ -12,3 +12,10 @@ It's a old single 32bit core netbook with a gig of RAM running CentOS 6. SELinux
 
 #What happens if the honeypot is compromised?
 Great, so long as we can collect the audit logs (they're the only thing of value on the machine), the experiment can be considered a success; we will learn from the breach, then rebuild the machine with the lessons learnt. However, the likelyhood of complete compromise is highly unlikelihood given the mitigations in place. Even on its own, confining users with SELinux RBACs (the means by which Domain/Type Enforcement is applied to users) significantly mitigates the damage that can be caused.
+
+#Permanently Disqualified Parties
+The following subnets have demonstrated that they intend to continuously and mindlessly brute-force the root account even though the SSH banner says it's disabled, consuming vast amounts of electricity in the process. Our interest here is in what users do once they've logged in and as these parties will never succeed they have been blocked:
+222.0.0.0/8
+221.0.0.0/8
+43.255.190.0/24
+182.96.0.0/16
