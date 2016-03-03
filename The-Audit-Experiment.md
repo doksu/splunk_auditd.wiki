@@ -1,3 +1,5 @@
+#The Audit Experiment is currently offline until further notice
+---
 #About
 _The Audit Experiment_ is a honeypot designed to produce interesting audit events for the development of the Linux Auditd app for Splunk (https://splunkbase.splunk.com/app/2642/). The data is ingested into Splunk, accessible to the world and has a guest account (username: 'guest' password: 'auditd') you can use to login and try the Linux Auditd app: https://auditd.mooo.com:8000
 
