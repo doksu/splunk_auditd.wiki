@@ -1,6 +1,7 @@
 # Requirements
 
 * Splunk Enterprise 6.3+ / Splunk Cloud
+* linux:audit sourcetype events (see [[Sourcetype]] below)
 
 # Installation
 
@@ -31,3 +32,12 @@ Finally, enable datamodel acceleration via the web interface on your search head
 # Upgrade
 
 To upgrade from Version 1.x to Version 2 of the Linux Auditd app, please remove the old version and its TA_linux-auditd app completely from all Splunk servers, then perform a normal installation as per above.
+
+# Sourcetype
+
+It's essential that your Auditd events are sourcetyped correctly and the TA_linux-auditd app will ensure that's that case for newly ingested events, however if you have existing events indexed with vendor's old 'linux_audit' sourcetype that you wish to use with this app, then several minor changes must be made.
+
+1. Change 'linux:audit' stanza name in 'TA_linux-auditd/default/props.conf' to '[(::){0}linux*audit]' on search heads
+2. Add 'OR sourcetype=linux_audit' to local 'auditd_events' eventtype in the TA_linux-auditd app on search heads
+3. Add 'linux_audit' to list of sourcetypes in auditd_sourcetypes.csv lookup in TA_linux_auditd
+4. Rebuild Auditd datamodel acceleration
