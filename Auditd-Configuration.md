@@ -1,5 +1,7 @@
 #Configuring auditd
 
+The way auditd is configured can have a significant impact on the quality of the information logged. Below are a range of recommendations.
+
 ##Add auditing rules:
 
     echo "-w /etc -p wa -k etc_changes" >> /etc/audit/rules.d/audit.rules
