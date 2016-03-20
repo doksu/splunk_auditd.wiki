@@ -16,6 +16,8 @@ If you have Enterprise Security, you may wish to also wish to install the 'SA-Li
 
 # Configuration
 
+After completing the installation steps above, please run the 'Configuration' dashboard and wait for all the searches to complete.
+
 The TA_linux-auditd app resolves uid values to posix usernames. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
 
     awk -F ':' 'BEGIN {print "uid,user"} {print $3","$1}' /etc/passwd > /opt/splunk/etc/apps/TA_linux-auditd/lookups/local_posix_identities.csv
@@ -23,3 +25,9 @@ The TA_linux-auditd app resolves uid values to posix usernames. For this to occu
 The second lookup contains directory users and can be populated by scheduling the following search to run periodically with the SA-ldapsearch app (https://splunkbase.splunk.com/app/1151/):
 
     | ldapsearch search="(&(objectclass=user)(uidNumber=*))" attrs="sAMAccountName,uidNumber" | rename sAMAccountName as user, uidNumber as uid | table uid user | outputlookup directory_posix_identities
+
+Finally, enable datamodel acceleration via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save
+
+# Upgrade
+
+To upgrade from Version 1.x to Version 2 of the Linux Auditd app, please remove the old version and its TA_linux-auditd app completely from all Splunk servers, then perform a normal installation as per above.
