@@ -16,7 +16,7 @@ If you have Enterprise Security, you may wish to also wish to install the 'SA-Li
 
 # Configuration
 
-After completing the installation steps above, please run the 'Configuration' dashboard and wait for all the searches to complete.
+After completing the installation steps above, please run the 'Configure' dashboard and wait for all the searches to complete.
 
 The TA_linux-auditd app resolves uid values to posix usernames. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
 
