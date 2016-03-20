@@ -15,6 +15,15 @@
 
 If you have Enterprise Security, you may wish to also wish to install the 'SA-LinuxAuditd' app from '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' on your ES search heads. For assistance configuring the correlation search provided, please contact Splunk Professional Services.
 
+# Sourcetype
+
+It's essential that your Auditd events are sourcetyped correctly and the TA_linux-auditd app will ensure that that's the case for newly ingested events, however if you have existing events indexed with the vendor's old 'linux_audit' sourcetype that you wish to use with this app, then several minor (unsupported) changes must be made.
+
+1. Change 'linux:audit' stanza name in 'TA_linux-auditd/default/props.conf' to '[(::){0}linux*audit]' on search heads
+2. Add 'OR sourcetype=linux_audit' to local 'auditd_events' eventtype in TA_linux-auditd app on search heads
+3. Add 'linux_audit' to list of sourcetypes in TA_linux_auditd/lookups/auditd_sourcetypes.csv
+4. Restart Splunk
+
 # Configuration
 
 After completing the installation steps above, please run the 'Configure' dashboard and wait for all the searches to complete.
@@ -32,12 +41,3 @@ Finally, enable datamodel acceleration via the web interface on your search head
 # Upgrade
 
 To upgrade from Version 1.x to Version 2 of the Linux Auditd app, please remove the old version and its TA_linux-auditd app completely from all Splunk servers, then perform a normal installation as per above.
-
-# Sourcetype
-
-It's essential that your Auditd events are sourcetyped correctly and the TA_linux-auditd app will ensure that that's the case for newly ingested events, however if you have existing events indexed with the vendor's old 'linux_audit' sourcetype that you wish to use with this app, then several minor (unsupported) changes must be made.
-
-1. Change 'linux:audit' stanza name in 'TA_linux-auditd/default/props.conf' to '[(::){0}linux*audit]' on search heads
-2. Add 'OR sourcetype=linux_audit' to local 'auditd_events' eventtype in TA_linux-auditd app on search heads
-3. Add 'linux_audit' to list of sourcetypes in TA_linux_auditd/lookups/auditd_sourcetypes.csv
-4. Rebuild Auditd datamodel acceleration
