@@ -4,6 +4,8 @@ The way auditd is configured can have a significant impact on the quality of the
 
 ##Add auditing rules:
 
+Below is an example of an auditing rule which logs all writes to files in /etc:
+
     echo "-w /etc -p wa -k etc_changes" >> /etc/audit/rules.d/audit.rules
     service auditd restart
 
