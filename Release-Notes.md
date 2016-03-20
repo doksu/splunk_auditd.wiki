@@ -1,0 +1,2 @@
+# Version 2.0
+The previous major release's goal was to make Linux Auditd log events **understandable** such that a practitioner could use them to find and resolve issues in their environment. With this release however, the principal goal is to **learn** and then automatically **detect** events that require attention.
