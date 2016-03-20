@@ -1,2 +1,54 @@
 # Version 2.0
-The previous major release's goal was to make Linux Auditd log events **understandable** such that a practitioner could use them to find and resolve issues in their environment. With this release however, the principal goal is to **learn** and then automatically **detect** events that require attention.
+The previous major release's goal was to make Linux Auditd log events **understandable** such that a practitioner could use them to find and resolve issues in their environment. With this release however, the principal goal was to take advantage of Splunk 6.3 features, automatically **learning** your environment, then **detecting** events that require attention.
+
+## New Features
+
+* App Logo
+* Auditd datamodel
+* SA-LinuxAuditd app (Enterprise Security correlation search technology preview)
+
+### New Dashboards
+
+* Security Operations Centre
+* Sudo
+* User TTY
+* Host
+* Configure
+
+### New Lookups
+
+* learnt_posix_identities KVStore collection
+* auditd_host_inventory KVStore collection
+* user_crypto_fingerprint KVStore collection
+* auditd_host_inventory lookup
+* distribution_release lookup
+* auditd_indicies lookup
+* auditd_sourcetypes
+* auditd_hosts
+* auditd_decommissioned_hosts
+
+## Changes
+
+* Welcome dashboard renamed to 'Help' and updated
+* linux_audit events automatically have their sourcetype changed at index-time to linux:audit
+* Linux Auditd sources are automatically detected to ensure they're always sourcetyped correctly
+* With the exception of the Auditd datamodel's constraints, all non-pivot searches has been updated to use the auditd_indicies and auditd_soucetypes lookups instead of the 'auditd_events' eventtype.
+
+## Improvements
+
+* Base64 decoding of command and TTY logging
+* posix_identities lookup generator now resolves uid conflicts
+* inputs.conf added to TA with monitor stanza for /var/log/audit/audit.log (disabled by default)
+* REST api used to detect presence of TA rather than search
+
+## Issues Fixed
+
+* Events tagged against the CIM Change datamodel sometimes had incorrect field mappings
+
+## Known Issues
+
+None
+
+## Acknowledgements
+
+I'd like to thank my wife for designing the much needed logo. I'd also like to thank the University of Adelaide's Security team for suggesting the 'User TTY' dashboard and for their participation in the QA process.
