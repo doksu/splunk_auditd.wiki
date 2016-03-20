@@ -1,0 +1,25 @@
+# Requirements
+
+* Splunk Enterprise 6.3+ / Splunk Cloud
+
+# Installation
+
+1. Install the linux-auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/) on your search head/s in the same way as any other app
+2. Copy the TA_linux-auditd app from the '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' folder to '$SPLUNK_HOME/etc/apps/'
+3. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
+4. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
+5. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', changing 'disabled = true' to 'disabled = false' and specifying the index you'd like auditd events to be index in
+6. Install the TA_linux-auditd app on all heavy forwarders and indexers
+7. Restart Splunk
+
+If you have Enterprise Security, you may wish to also wish to install the 'SA-LinuxAuditd' app from '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' on your ES search heads. For assistance configuring the correlation search provided, please contact Splunk Professional Services.
+
+# Configuration
+
+The TA_linux-auditd app resolves uid values to posix usernames. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
+
+    awk -F ':' 'BEGIN {print "uid,user"} {print $3","$1}' /etc/passwd > /opt/splunk/etc/apps/TA_linux-auditd/lookups/local_posix_identities.csv
+
+The second lookup contains directory users and can be populated by scheduling the following search to run periodically with the SA-ldapsearch app (https://splunkbase.splunk.com/app/1151/):
+
+    | ldapsearch search="(&(objectclass=user)(uidNumber=*))" attrs="sAMAccountName,uidNumber" | rename sAMAccountName as user, uidNumber as uid | table uid user | outputlookup directory_posix_identities
