@@ -1,3 +1,8 @@
+# About
+This app is dedicated to my daughter. May this app improve the security of organisations great and small.
+
+Auditd logs are the single richest and most precise source of auditing information available in GNU/Linux, however they are too often underutilised due to their complexity. The goal of this app is to make those logs not only accessible, but valuable.
+
 #Found a bug?
 Let us know! Check the issues page (https://github.com/doksu/splunk_auditd/issues) or e-mail us using the contact details here: https://splunkbase.splunk.com/app/2642. Your bug may also affect others, so please don't sit on bugs. Let us know ASAP and we'll do our best to get it sorted out in a timely manner.
 
