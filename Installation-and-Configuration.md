@@ -36,7 +36,7 @@ The second lookup contains directory users and can be populated by scheduling th
 
     | ldapsearch search="(&(objectclass=user)(uidNumber=*))" attrs="sAMAccountName,uidNumber" | rename sAMAccountName as user, uidNumber as uid | table uid user | outputlookup directory_posix_identities
 
-Finally, it's strongly recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save. After doing so, ensure the datamodel is still available for all apps by clicking 'Edit' next to the Auditd datamodel again -> Edit Permissions -> All Apps -> Save.
+Finally, it's strongly recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save.
 
 # Upgrade
 
