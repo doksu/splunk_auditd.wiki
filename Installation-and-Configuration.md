@@ -17,7 +17,7 @@ If you have Enterprise Security, you may wish to also wish to install the 'SA-Li
 
 # Sourcetype
 
-It's essential that your Auditd events are sourcetyped correctly. If you install the TA_linux-auditd app on indexers and heavy forwarders, it will ensure that newly ingested events are correctly sourcetyped, however if you have existing events indexed with the vendor's old unscore sourcetype convention (i.e. 'linux_audit') and you wish to use them with this app, then several minor (unsupported) changes must be made.
+It's essential that your Auditd events are sourcetyped correctly. If you install the TA_linux-auditd app on indexers and heavy forwarders, it will ensure that newly ingested events are correctly sourcetyped, however if you have existing events indexed with the vendor's old underscore sourcetype convention (i.e. 'linux_audit') and you wish to use them with this app, then several minor (unsupported) changes must be made.
 
 1. Change 'linux:audit' stanza name in 'TA_linux-auditd/default/props.conf' to '[(::){0}linux*audit]' on search heads
 2. Add 'OR sourcetype=linux_audit' to a local 'auditd_events' eventtype in TA_linux-auditd app on search heads
