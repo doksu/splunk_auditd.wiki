@@ -9,7 +9,7 @@
 2. Copy the TA_linux-auditd app from the '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' folder to '$SPLUNK_HOME/etc/apps/'
 3. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
 4. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
-5. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', changing 'disabled = true' to 'disabled = false' and specifying the index you'd like auditd events to be index in
+5. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be index into
 6. It's recommended (but not essential) to install the TA_linux-auditd app on all heavy forwarders and indexers to ensure events are correctly sourcetyped
 7. Restart Splunk
 
@@ -36,9 +36,9 @@ The second lookup contains directory users and can be populated by scheduling th
 
     | ldapsearch search="(&(objectclass=user)(uidNumber=*))" attrs="sAMAccountName,uidNumber" | rename sAMAccountName as user, uidNumber as uid | table uid user | outputlookup directory_posix_identities
 
-After populating those lookups, within 5 minutes they will automatically be merged into the 'posix_identities' lookup. To check its status, open the 'Help' dashboard and look at the 'Merged Posix Users' value.
+Within 5 minutes of populating the lookups above, they will automatically be merged into the 'posix_identities' lookup. To check its status, open the 'Help' dashboard and wait until the 'Merged Posix Users' value is greater than zero.
 
-Finally, it's strongly recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only 5% of the raw data.
+It's *strongly* recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only 5% of the raw data.
 
 # Upgrade
 
