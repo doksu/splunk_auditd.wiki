@@ -36,7 +36,9 @@ The second lookup contains directory users and can be populated by scheduling th
 
     | ldapsearch search="(&(objectclass=user)(uidNumber=*))" attrs="sAMAccountName,uidNumber" | rename sAMAccountName as user, uidNumber as uid | table uid user | outputlookup directory_posix_identities
 
-Finally, it's strongly recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save.
+After populating those lookups, within 5 minutes they will automatically be merged into the 'posix_identities' lookup. To check its status, open the 'Help' dashboard and look at the 'Merged Posix Users' value.
+
+Finally, it's strongly recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only 5% of the raw data.
 
 # Upgrade
 
