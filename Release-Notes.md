@@ -31,7 +31,7 @@ The previous major release's goal was to make Linux Auditd log events **understa
 * Welcome dashboard renamed to 'Help' and updated
 * linux_audit events automatically have their sourcetype changed at index-time to linux:audit
 * Linux Auditd sources are automatically detected to ensure they're always sourcetyped correctly
-* With the exception of the Auditd datamodel's constraints, all non-pivot searches has been updated to use the auditd_indicies and auditd_soucetypes lookups instead of the 'auditd_events' eventtype.
+* With the exception of the Auditd datamodel's constraints, all non-pivot searches have been updated to use the auditd_indicies and auditd_soucetypes lookups instead of the 'auditd_events' eventtype.
 * Macros moved into TA
 
 ## Improvements
