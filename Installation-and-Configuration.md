@@ -5,29 +5,34 @@
 * linux:audit sourcetyped events (see Sourcetype section below)
 
 # Installation
+There are no special installation requirements. This app should be installed in your environment in the same way you would any other app with search and index-time configurations.
 
-1. Install the linux-auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/) on your search head/s in the same way as any other app in your environment
+1. Install the linux-auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/) on your search head/s
 2. Copy the TA_linux-auditd app from the '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' folder to '$SPLUNK_HOME/etc/apps/'
-3. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
-4. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
-5. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be index into
-6. It's recommended (but not essential) to install the TA_linux-auditd app on all heavy forwarders and indexers to ensure events are correctly sourcetyped
-7. Restart Splunk
+3. Restart Splunk
+
+If not already ingesting audit logs, you can use the provided inputs.conf configuration in TA_linux-auditd:
+1. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
+2. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
+3. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be index into
+4. Restart Splunk
+
+It's recommended (but not essential) to install the TA_linux-auditd app on all heavy forwarders and indexers to ensure events are correctly sourcetyped.
 
 If you have Enterprise Security, you may wish to also wish to install the 'SA-LinuxAuditd' app from '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' on your ES search heads. For assistance configuring the correlation search provided, please contact Splunk Professional Services.
 
 # Sourcetype
 
-It's essential that your Auditd events are sourcetyped correctly. If you install the TA_linux-auditd app on indexers and heavy forwarders, it will ensure that newly ingested events are correctly sourcetyped, however if you have existing events indexed with the vendor's old underscore sourcetype convention (i.e. 'linux_audit') and you wish to use them with this app, then several minor (unsupported) changes must be made.
+It's essential that your Auditd events are sourcetyped correctly. If you install the TA_linux-auditd app on indexers and heavy forwarders, it will ensure that newly ingested events are correctly sourcetyped, however if you have existing events indexed with the vendor's old underscore sourcetype convention (i.e. 'linux_audit') and you wish to use them with this app, then several minor (unsupported) changes must be made:
 
 1. Change 'linux:audit' stanza name in 'TA_linux-auditd/default/props.conf' to '[(::){0}linux*audit]' on search heads
-2. Add 'OR sourcetype=linux_audit' to a local 'auditd_events' eventtype in TA_linux-auditd app on search heads
+2. Append 'OR sourcetype=linux_audit' to the search in a local 'auditd_events' eventtype in the TA_linux-auditd app on search heads
 3. Add 'linux_audit' to list of sourcetypes in TA_linux_auditd/lookups/auditd_sourcetypes.csv
 4. Restart Splunk
 
 # Configuration
 
-After completing the installation steps above, please run the 'Configure' dashboard and wait for all the searches to complete.
+After completing the installation steps above, please run the 'Configure' dashboard and wait for all the searches to complete (N.B. This may take some time depending on the number of searchable auditd events in your environment and the time period selected).
 
 The TA_linux-auditd app resolves uid values to posix usernames. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
 
