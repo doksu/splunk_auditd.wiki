@@ -32,6 +32,7 @@ The previous major release's goal was to make Linux Auditd log events **understa
 * linux_audit events automatically have their sourcetype changed at index-time to linux:audit
 * Linux Auditd sources are automatically detected to ensure they're always sourcetyped correctly
 * With the exception of the Auditd datamodel's constraints, all non-pivot searches has been updated to use the auditd_indicies and auditd_soucetypes lookups instead of the 'auditd_events' eventtype.
+* Macros moved into TA
 
 ## Improvements
 
@@ -39,6 +40,7 @@ The previous major release's goal was to make Linux Auditd log events **understa
 * posix_identities lookup generator now resolves uid conflicts
 * inputs.conf added to TA with monitor stanza for /var/log/audit/audit.log (disabled by default)
 * REST api used to detect presence of TA rather than search
+* Eventtypes behind CIM tags
 
 ## Issues Fixed
 
