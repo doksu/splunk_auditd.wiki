@@ -12,6 +12,7 @@ There are no special installation requirements. This app should be installed in 
 3. Restart Splunk
 
 If not already ingesting audit logs, you can use the provided inputs.conf configuration in TA_linux-auditd:
+
 1. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
 2. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
 3. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be index into
