@@ -1,5 +1,6 @@
 # Requirements
 
+* Platform independent
 * Splunk Enterprise 6.3+ / Splunk Cloud
 * linux:audit sourcetyped events (see Sourcetype section below)
 
