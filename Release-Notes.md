@@ -36,7 +36,7 @@ The previous major release's goal was to make Linux Auditd log events **understa
 
 ## Improvements
 
-* Base64 decoding of command and TTY logging
+* Hex decoding of command and TTY logging
 * posix_identities lookup generator now resolves uid conflicts
 * inputs.conf added to TA with monitor stanza for /var/log/audit/audit.log (disabled by default)
 * REST api used to detect presence of TA rather than search
