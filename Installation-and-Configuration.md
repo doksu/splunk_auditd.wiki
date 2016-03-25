@@ -45,7 +45,7 @@ The second lookup contains directory users and can be populated by scheduling th
 
 Within 5 minutes of populating the lookups above, they will automatically be merged into the 'posix_identities' lookup. To check its status, open the 'Help' dashboard and wait until the 'Merged Posix Users' value is greater than zero.
 
-It's *strongly* recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (preferably All Time), then click Save. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only 5% of the raw data.
+It's *strongly* recommended to enable datamodel acceleration. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (at least '7 Days', but preferably 'All Time'), then click Save. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only 5% of the raw data.
 
 # Upgrade
 
