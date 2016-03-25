@@ -15,7 +15,7 @@ If not already ingesting audit logs, you can use the provided inputs.conf config
 
 1. Create the folder '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local'
 2. Copy '$SPLUNK_HOME/etc/apps/TA_linux-auditd/default/inputs.conf' to '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf'
-3. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be index into
+3. Edit '$SPLUNK_HOME/etc/apps/TA_linux-auditd/local/inputs.conf', uncommenting the stanza and changing 'disabled = true' to 'disabled = false', then specifying the index you'd like auditd events to be indexed into
 4. Restart Splunk
 
 It's recommended (but not essential) to install the TA_linux-auditd app on all heavy forwarders and indexers to ensure events are correctly sourcetyped.
