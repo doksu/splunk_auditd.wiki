@@ -48,7 +48,7 @@ The previous major release's goal was to make Linux Auditd log events **understa
 
 ## Known Issues
 
-None
+* In an ES search head environment, 'TA_linux-auditd' needs to be manually added to the list of imported apps in '$SPLUNK_HOME/etc/apps/SplunkEnterpriseSecuritySuite/metadata/local.meta' so that the Auditd datamodel is "visible" to ES and the correlation search can then pivot against it.
 
 ## Acknowledgements
 
