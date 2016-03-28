@@ -1,5 +1,5 @@
 #What can Auditd log?
-Auditd automatically logs most of the following events by default:
+Auditd logs most of the following events by default:
 * Authentication and Authorisation
 * Runlevel changes
 * Process crashes
