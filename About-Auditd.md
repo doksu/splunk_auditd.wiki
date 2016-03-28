@@ -1,3 +1,6 @@
+#Why ingest the Auditd log?
+If your primary use case for Splunk is security, /var/log/audit/audit.log is of much greater value than /var/log/messages and /var/log/secure because they contain only a subset of what auditd logs and of lesser precision. Please see below for further detail.
+
 #What can Auditd log?
 Auditd logs most of the following events by default:
 * Authentication and Authorisation
@@ -13,6 +16,8 @@ Auditd logs most of the following events by default:
 * And more..
 
 Importantly, even if a user changes their uid via `su` or some other means, everything they do in relation to the list above can be attributed to the original user that logged in because Auditd produces log events with the "actual/audit user id" (auid) field (which is used by the Linux Auditd app to populate the 'user' field). For this reason, disabling direct login to the root account via ssh is strongly encouraged.
+
+With each login, a user's session is assigned a number and in just the same way as the auid field discussed above, that immutable "ses" field is logged with every Auditd log event produced during that session. This can be helpful when users have multiple sessions on a machine.
 
 #Auditd configuration suggestions
 
