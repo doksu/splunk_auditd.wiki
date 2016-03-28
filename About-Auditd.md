@@ -1,5 +1,5 @@
 #Why ingest the Auditd log?
-If your primary use case for Splunk is security, /var/log/audit/audit.log is of much greater value than /var/log/messages and /var/log/secure because they contain only a subset of what auditd logs and of lesser precision. Please see below for further detail.
+If your primary use case for Splunk is security, /var/log/audit/audit.log is of much greater value than /var/log/messages and /var/log/secure because they contain only a subset of what auditd logs and of lesser precision. For example, it's possible to remotely login to a Linux machine via ssh and bypass all logging **except** the Auditd log. Please see below for further detail.
 
 #What can Auditd log?
 Auditd logs most of the following events by default:
