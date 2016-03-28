@@ -5,7 +5,7 @@
 * linux:audit sourcetyped events (see Sourcetype section below)
 
 # Installation
-There are no special installation requirements. This app should be installed in your environment in the same way you would any other app with search and index-time configurations.
+There are no special installation requirements. This app should be installed in your environment in the same way you would any other app.
 
 1. Install the linux-auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/) on your search head/s
 2. Copy the TA_linux-auditd app from the '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' folder to '$SPLUNK_HOME/etc/apps/'
