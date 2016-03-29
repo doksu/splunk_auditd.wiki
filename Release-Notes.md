@@ -19,7 +19,6 @@ The previous major release's goal was to make Linux Auditd log events **understa
 
 * learnt_posix_identities KVStore collection
 * auditd_host_inventory KVStore collection
-* user_crypto_fingerprint KVStore collection (technology preview)
 * distribution_release lookup
 * auditd_indicies lookup
 * auditd_sourcetypes
