@@ -18,4 +18,4 @@ Auditd logs are the single richest and most precise source of auditing informati
 [[FAQ]]
 
 # Support
-For the benefit of other users, please post questions at https://answers.splunk.com unless they are of a private nature, in which case the author can be contacted using the blue 'Contact Developer' button [here](https://splunkbase.splunk.com/app/2642/). This app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
+For the benefit of other users, please post questions at [Splunk Answers](https://answers.splunk.com/answers/app/2642) unless they are of a private nature, in which case the author can be contacted using the blue 'Contact Developer' button [here](https://splunkbase.splunk.com/app/2642/). This app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
