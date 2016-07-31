@@ -44,11 +44,11 @@ The previous major release's goal was to make Linux Auditd log events **understa
 ## Issues Fixed
 
 * Events tagged against the CIM Change datamodel sometimes had incorrect field mappings
+* System Call Dashboard's "Origin" checkbox assumes SELinux context exists in events: https://github.com/doksu/splunk_auditd/issues/12
 
 ## Known Issues
 
 * In an ES search head environment, the app_regex doesn't import TAs with that use the new 'TA_' naming convention. As a result, the 'TA_linux-auditd' app either needs to be manually added to the list of imported apps in '$SPLUNK_HOME/etc/apps/SplunkEnterpriseSecuritySuite/metadata/local.meta' so that the Auditd datamodel is "visible" to ES and the correlation search can pivot against it, or a local app_regex needs to be created as per this issue: https://github.com/doksu/splunk_auditd/issues/11
-* System Call Dashboard's "Origin" checkbox assumes SELinux context exists in events: https://github.com/doksu/splunk_auditd/issues/12
 
 ## Acknowledgements
 
