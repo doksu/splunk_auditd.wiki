@@ -26,7 +26,15 @@ If not already ingesting audit logs, you can use the provided inputs.conf config
 
 It's recommended (but not essential) to install the TA_linux-auditd app on all heavy forwarders and indexers to ensure events are correctly indexed.
 
-If you have Enterprise Security, you may wish to also wish to install the 'SA-LinuxAuditd' app from '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' on your ES search head/s. For assistance configuring the correlation search provided, please contact Splunk Professional Services.
+## Enterprise Security
+
+If using the TA app alongside ES, the app import regex needs to be changed to support TAs that use the underscore naming convention. Please modify SplunkEnterpriseSecuritySuite/local/inputs.conf to include:
+
+    [app_imports_update://update_es]
+    disabled = 0
+    app_regex = (appsbrowser)|(search)|([ST]A[-_].*)|(Splunk_[ST]A_.*)|(DA-ESS-.*)|(Splunk_DA-ESS_.*)
+
+You may also wish to install the 'SA-LinuxAuditd' app from '$SPLUNK_HOME/etc/apps/linux-auditd/appserver/addons/' on your ES search head/s. For assistance configuring the correlation search provided, please contact Splunk Professional Services.
 
 # Sourcetype
 
