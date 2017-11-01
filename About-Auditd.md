@@ -1,9 +1,9 @@
 #Why ingest the Auditd log?
-If your primary use case for Splunk is security, /var/log/audit/audit.log is of much greater value than /var/log/messages and /var/log/secure because they contain only a subset of what auditd logs and of lesser precision. For example, it's possible to remotely login to a Linux machine via ssh and bypass all logging **except** the Auditd log. Please see below for further detail.
+If your primary use case for Splunk is security, /var/log/audit/audit.log is of much greater value than /var/log/messages and /var/log/secure because they contain only a subset of what Auditd logs and of lesser precision. For example, it's possible to remotely login to a Linux machine via ssh and bypass all logging **except** the Auditd log. Please see below for further detail.
 
 #What can Auditd log?
 Auditd logs most of the following events by default:
-* Authentication and Authorisation
+* Authentication and Authorization
 * Runlevel changes
 * Process crashes
 * Anomalies detected by the kernel
@@ -21,7 +21,7 @@ With each login, a user's session is assigned a number and in just the same way 
 
 #Auditd configuration suggestions
 
-Below are a range of Auditd configuration suggestions to maximise the value of the data you ingest.
+Below are a range of Auditd configuration suggestions to maximize the value of the data you ingest.
 
 ##Add auditing rules
 
@@ -39,11 +39,11 @@ TTY logging logs all keystrokes that users make (except passwords, unless explic
 
     echo "session     required      pam_tty_audit.so enable=*" >> /etc/pam.d/password-auth-ac
 
-The keystrokes are hex encoded in 'USER_TTY' and 'TTY' type events, but the TA_linux-auditd app automatically creates the human-readable and CIM-normalised 'command' field. User TTY events are easily examined via the Linux Auditd 'User TTY' dashboard.
+The keystrokes are hex encoded in 'USER_TTY' and 'TTY' type events, but the TA_linux-auditd app automatically creates the human-readable and CIM-normalized 'command' field. User TTY events are easily examined via the Linux Auditd 'User TTY' dashboard.
 
 For more information, please see: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/sec-Configuring_PAM_for_Auditing.html
 
 ##Enable SELinux, even if only in permissive
 Even if you only enable SELinux in permissive mode (i.e. only logs denials, does not actually block anything) the Linux Auditd app for Splunk will likely detect compromise no matter how noisy and badly configured SELinux may be. As a starting point for SELinux, watch this video: https://www.youtube.com/watch?v=cNoVgDqqJmM (slides can be found here: http://people.redhat.com/tcameron/summit2010/selinux/SELinuxMereMortals.pdf)
 
-The vendor's official documenation is also a good resource: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security-Enhanced_Linux/index.html
+The vendor's official documentation is also a good resource: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security-Enhanced_Linux/index.html
