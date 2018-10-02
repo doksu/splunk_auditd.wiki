@@ -6,10 +6,11 @@
 
 # Upgrade
 
-To upgrade from Version 1.x or 2.x to Version 3 of the Linux Auditd app, please take a backup then remove the old version and its TA_linux-auditd app completely from all Splunk servers, then perform a normal installation as per below.
+To upgrade to version 3.x of the Linux Auditd app, please take a backup of then remove both the linux-auditd and TA_linux-auditd apps completely from all Splunk servers, then perform a normal installation as per below. The auditd_indicies lookup has been renamed to auditd_indices, so if you've used it in searches, be sure to adjust them accordingly after upgrade.
 
 # Installation
-There are no special installation requirements. The TA and associated app should be installed in your environment in the same way you would any other apps. For example, on a normal stand-alone search head:
+
+There are no special installation requirements. The Linux Auditd app and its associate technology add-on should be installed in your environment in the same way you would any other app. For example, on a normal stand-alone search head:
 
 1. Install the Linux Auditd Technology Add-On from Splunkbase (https://splunkbase.splunk.com/app/4232/)
 1. Install the Linux Auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/)
@@ -28,11 +29,13 @@ It's essential that your Auditd events are sourcetyped correctly. If you install
 3. Add 'linux_audit' to list of sourcetypes in TA-linux_auditd/lookups/auditd_sourcetypes.csv
 4. Restart Splunk
 
+If ingesting "ENRICHED" format auditd events, please use the sourcetype 'linux:audit:enriched'.
+
 # Configuration
 
 After completing the installation steps above, please run the 'Configure' dashboard as a user with access to the auditd events and wait for all the searches to complete (N.B. This may take some time depending on the number of searchable auditd events in your environment and the time period selected).
 
-The TA-linux_auditd app resolves uid values to posix usernames. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
+The TA-linux_auditd app resolves uid values to posix usernames if using the default "RAW" auditd event format. For this to occur, two lookups require populating on the search heads. The first contains local users (typically created by package management) and can be extracted from /etc/passwd using the following command:
 
     awk -F ':' 'BEGIN {print "uid,user"} {print $3","$1}' /etc/passwd > /opt/splunk/etc/apps/TA-linux_auditd/lookups/local_posix_identities.csv
 
@@ -45,3 +48,16 @@ Within 5 minutes of populating the lookups above, they will automatically be mer
 ## Datamodel
 
 At this point, it's **strongly** recommended to enable acceleration for the provided 'Auditd' datamodel. This can be done via the web interface on your search head: Settings -> Data models -> Edit (next to Auditd) -> Edit Acceleration -> Tick the box, and change the Summary Range (at least '7 Days', but preferably '1 month' or longer), then click 'Save'. N.B. The Auditd datamodel is quite modest in size - we know from extensive testing that the datamodel acceleration size is only +5% of the raw data.
+
+# Enterprise Security
+
+Below is the suggested correlation search "New Distinct SELinux AVC Tuple":
+
+    | tstats summariesonly=t count from datamodel=Auditd where (nodename = Auditd.AVC) groupby _time, host, Auditd.scontext_domain, Auditd.tclass, Auditd.perm, Auditd.tcontext_type span=1d
+    | `drop_dm_object_name("Auditd")`
+    | distinctfields by=scontext_domain tclass perm tcontext_type
+    | eval mvcount=mvcount(distinctfields)
+    | where mvcount>1 AND _time>relative_time(now(),“-1d”)
+    | eval risk_object=host, risk_object_type="system", risk_score=mvcount*10
+
+For more information, please see: https://conf.splunk.com/sessions/2017-sessions.html#search=The%20Art%20of%20Detection%20Using%20Splunk%20Enterprise%20Security&
