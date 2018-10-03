@@ -60,4 +60,6 @@ Below is the suggested correlation search "New Distinct SELinux AVC Tuple":
     | where mvcount>1 AND _time>relative_time(now(),“-1d”)
     | eval risk_object=host, risk_object_type="system", risk_score=mvcount*10
 
+N.B. This correlation search uses the distinctfields command, which is provided by the Set Operations Technology Add-On: https://splunkbase.splunk.com/app/3516/
+
 For more information, please see: https://conf.splunk.com/sessions/2017-sessions.html#search=The%20Art%20of%20Detection%20Using%20Splunk%20Enterprise%20Security&
