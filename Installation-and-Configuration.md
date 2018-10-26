@@ -10,15 +10,15 @@ To upgrade to version 3.x of the Linux Auditd app, please take a backup of then 
 
 # Installation
 
-There are no special installation requirements. The Linux Auditd app and its associate technology add-on should be installed in your environment in the same way you would any other app. For example, on a normal stand-alone search head:
+There are no special installation requirements. The Linux Auditd app and its associated technology add-on should be installed in your environment in the same way you would any other app. For example, on a normal stand-alone search head:
 
 1. Install the Linux Auditd Technology Add-On from Splunkbase (https://splunkbase.splunk.com/app/4232/)
 1. Install the Linux Auditd app from Splunkbase (https://splunkbase.splunk.com/app/2642/)
 3. Restart Splunk
 
-N.B. If deploying to a SHC, follow the normal procedure using the deployer to distribute the app and TA.
+N.B. If deploying to a search head cluster, please follow your normal procedure using the deployer to distribute the app and TA to the nodes.
 
-It's recommended (but not essential) to install the TA-linux_auditd app on all heavy forwarders and indexers to ensure events are correctly indexed.
+It's recommended (but not essential) to install the TA-linux_auditd app on all heavy forwarders and indexers to ensure events are correctly indexed. There's no benefit installing either app on universal forwarders.
 
 # Sourcetype
 
