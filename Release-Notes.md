@@ -1,3 +1,33 @@
+# Version 3.0
+This version is designed to "modernise" the app to conform with new AppInspect requirements and improve support for features in newer versions of auditd.
+
+## Major Changes
+* Linux Auditd Technology Add-On has been moved out of the parent app and renamed from TA_linux-auditd to TA-linux_auditd to conform with Splunk's current naming convention. The app is now available from https://splunkbase.splunk.com/app/4232/
+* SA-LinuxAuditd app removed and its correlation search moved to documentation
+
+## New Features
+* Enriched audit events are now supported to accommodate environments with inconsistent uid/gid allocation
+* New auditd event types now supported
+
+## Improvements
+
+### linux-auditd app
+* PROCTITLE type events now decoded and normalised to CIM
+* Syscall dashboard now supports keys
+* Colour scheme changed to conform to Splunk 7.1+
+* Host dashboard now uses new field in inventory lookup to determine uptime estimate, greatly improving performance
+* Anomalous Event Volume pane in SOC dashboard updated to improve detection by accommodating changes to the predict command's LLP5 algorithm
+
+### TA-linux_auditd app
+* Host Inventory lookup now has an automatically updating last_boot field that can be used to indicate uptime
+* Additional distribution releases now supported
+* Unused capture groups in some transform regexes updated
+* Unused default/data/ui/nav removed (v3.0.1)
+
+## Bug Fixes
+* Indices spelling mistake corrected throughout apps
+* Security Posture Dashboard's Anomalous Event Volume panel renames (https://answers.splunk.com/answers/691234/linux-auditd-app-is-the-spl-for-the-anomalous-even.html) have been fixed (v3.0.1)
+
 # Version 2.0
 The previous major release's goal was to make Linux Auditd log events **understandable** such that a practitioner could use them to find and resolve issues in their environment. With this release however, the principal goal was to take advantage of Splunk 6.3 features, automatically **learning** your environment, then **detecting** events that require attention.
 
