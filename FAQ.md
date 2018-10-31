@@ -1,14 +1,16 @@
 ### My Auditd events are syslogged, how do I sourcetype them correctly?
+It's best practice to collect events using Splunk's Universal Forwarder on the endpoint, but if that's not possible, an alternative is to collect them via syslog.
 
 1. Make a 'local' directory in the TA app
-2. Copy the TA's default props.conf to the local directory
-3. Uncomment this block at the top of the local props.conf file:
+2. Create a props.conf in the local directory with the following:
 
-    [syslog]
+    `[syslog]`
 
-    TRANSFORMS-syslog_auditing = linux_audit
+    `TRANSFORMS-syslog_auditing = linux_audit`
 
-4. Install the TA on the heavy forwarders/indexers that cook your syslogged auditd events
+N.B. If you've configured auditd on your hosts to log ENRICHED events, then change 'linux_audit' to 'linux_audit_enriched' above.
+
+3. Install the TA app on heavy forwarders/indexers that cook your syslogged auditd events
 
 ### Why does the app use a custom datamodel?
 
