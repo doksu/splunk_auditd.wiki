@@ -19,6 +19,8 @@ Importantly, even if a user changes their uid via `su` or some other means, ever
 
 With each login, a user's session is assigned a number and in just the same way as the auid field discussed above, that immutable "ses" field is logged with every Auditd log event produced during that session. This can be helpful when users have multiple sessions on a machine.
 
+For a holistic view of how auditd (and SELinux) can be used for detection, please see: https://redhat.slides.com/dobrown/deck?token=woyFu9IW
+
 # Auditd configuration suggestions
 
 Below are a range of Auditd configuration suggestions to maximise the value of the data you ingest.
@@ -39,7 +41,7 @@ TTY logging logs all keystrokes that users make (except passwords, unless explic
 
     echo "session     required      pam_tty_audit.so enable=*" >> /etc/pam.d/password-auth-ac
 
-The keystrokes are hex encoded in 'USER_TTY' and 'TTY' type events, but the TA_linux-auditd app automatically creates the human-readable and CIM-normalised 'command' field. User TTY events are easily examined via the Linux Auditd 'User TTY' dashboard.
+The keystrokes are hex encoded in 'USER_TTY' and 'TTY' type events, but the TA-linux_auditd app automatically creates the human-readable and CIM-normalised 'command' field. User TTY events are easily examined via the Linux Auditd 'User TTY' dashboard.
 
 For more information, please see: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/sec-Configuring_PAM_for_Auditing.html
 
