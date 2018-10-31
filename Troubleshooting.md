@@ -12,11 +12,11 @@ Keystroke logging needs to be enabled for these event to be logged. Please see [
 
 ## Help dashboard's TA Status pane says "TA NOT INSTALLED"
 
-You need to install the TA_linux-auditd app from inside the Linux Auditd app. Please see [[Installation and Configuration]] for more information.
+You need to install the TA-linux_auditd app from https://splunkbase.splunk.com/app/4232/ Please see [[Installation and Configuration]] for more information.
 
 ## Help dashboard's TA Status pane says "TA VERSION MISMATCH"
 
-You need to install the latest TA_linux-auditd app from inside the Linux Auditd app. Please see [[Installation and Configuration]] for more information.
+You need to install the latest TA-linux_auditd app from https://splunkbase.splunk.com/app/4232/ Please see the Upgrade instructions in [[Installation and Configuration]] for more information.
 
 ## Help dashboard displays uid conflicts
 
